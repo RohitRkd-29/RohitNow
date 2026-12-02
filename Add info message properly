@@ -1,0 +1,19 @@
+function onCondition() {
+    var strView = g_form.getViewName();
+    var tableName = g_form.getTableName();
+    var appsGroup = g_form.getDisplayValue('u_servicenow_apps_group');
+    var sysid = g_form.getUniqueValue();
+
+    if (strView != 'sow' && appsGroup == 'SOW') {
+        var url = '/now/sow/record/' + tableName + '/' + sysid;
+        var msg = 'You can work on this on SOW <a href="' + url + '" target="_blank">Click Here</a>';
+
+        // Clear any previous copy so it doesn't stack up
+        g_form.clearMessages();
+
+        // Delay slightly so it isn't wiped by form load
+        setTimeout(function () {
+            g_form.addInfoMessage(msg);
+        }, 500);
+    }
+}
